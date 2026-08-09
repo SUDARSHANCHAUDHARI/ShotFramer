@@ -1,13 +1,33 @@
-# ShotFramer
+<h1 align="center">ShotFramer</h1>
 
-Frames raw simulator screenshots to the exact App Store canvas sizes (6.9" 1290×2796, 6.5" 1242×2688),
-so App Store Connect accepts the upload. Requires Pillow.
+<p align="center">Frames raw simulator screenshots to the exact App Store canvas sizes</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/platform-macOS-000000?logo=apple" alt="macOS">
+  <img src="https://img.shields.io/badge/version-1.0-6f42c1" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
+
+Frames raw simulator screenshots to the exact App Store canvas sizes: 6.9"  1290 x 2796 6.5"  1242 x 2688 Each input image is scaled onto a solid background canvas at the required size, so App Store Connect accepts the upload. Requires Pillow.
+
+## Usage
 
 ```bash
 python3 shot_framer.py <input_dir> [--out DIR] [--bg "#ffffff"] [--fill]
+python3 shot_framer.py --about
 ```
-- Each image → scaled onto a solid background canvas at the required size.
-- `fit` (default) letterboxes; `--fill` scales to cover + center-crops.
-- Output: `<out>/6.9/` and `<out>/6.5/`.
 
-Part of the pipeline: **SimShooter → ShotFramer → PlayAssetKit**. Clears the pending iOS-screenshots task.
+## Requirements
+
+- Pillow — `python3 -m pip install --user Pillow`
+
+## About
+
+**ShotFramer** v1.0 — part of the SudarshanTechLabs Tools collection.
+
+Author: Sudarshan Chaudhari · Company: SudarshanTechLabs  
+© 2026 SudarshanTechLabs. All rights reserved.  
+[sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
+
+Licensed under the [MIT License](LICENSE).
