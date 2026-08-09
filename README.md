@@ -11,6 +11,15 @@
 
 Frames raw simulator screenshots to the exact App Store canvas sizes: 6.9"  1290 x 2796 6.5"  1242 x 2688 Each input image is scaled onto a solid background canvas at the required size, so App Store Connect accepts the upload. Requires Pillow.
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/ShotFramer.git
+cd ShotFramer
+```
+
 ## Usage
 
 ```bash
@@ -21,6 +30,10 @@ python3 shot_framer.py --about
 ## Requirements
 
 - Pillow — `python3 -m pip install --user Pillow`
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
