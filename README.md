@@ -11,6 +11,13 @@
 
 Frames raw simulator screenshots to the exact App Store canvas sizes: 6.9"  1290 x 2796 6.5"  1242 x 2688 Each input image is scaled onto a solid background canvas at the required size, so App Store Connect accepts the upload. Requires Pillow.
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="ShotFramer screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
