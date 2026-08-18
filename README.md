@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 </p>
 
-Frames raw simulator screenshots to the exact App Store canvas sizes: 6.9"  1290 x 2796 6.5"  1242 x 2688 Each input image is scaled onto a solid background canvas at the required size, so App Store Connect accepts the upload. Requires Pillow.
+Frames raw simulator screenshots to the exact App Store canvas sizes (6.9″ 1290×2796 and 6.5″ 1242×2688) by scaling each onto a solid background canvas that App Store Connect accepts. Requires Pillow.
 
 ## Screenshot
 
