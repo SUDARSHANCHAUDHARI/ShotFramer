@@ -16,6 +16,7 @@ Modes: fit (default, letterbox on bg) · --fill (scale to cover, center-crop)
 """
 import sys
 import argparse
+from collections import Counter
 from pathlib import Path
 
 SIZES = {"6.9": (1290, 2796), "6.5": (1242, 2688)}
@@ -27,6 +28,8 @@ def hex_rgb(s: str):
     s = s.strip().lstrip("#")
     if len(s) == 3:
         s = "".join(c * 2 for c in s)
+    if len(s) != 6 or any(c not in "0123456789abcdefABCDEF" for c in s):
+        raise ValueError(f"bad colour {s!r}, use #rgb or #rrggbb")
     return tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
 
 
@@ -48,7 +51,7 @@ def frame_one(img, canvas_w, canvas_h, bg, fill):
 
 
 def main():
-    if "--about" in sys.argv:
+    if sys.argv[1:2] == ["--about"]:
         print(ABOUT)
         return
     ap = argparse.ArgumentParser(description="ShotFramer — raw shots → App Store sizes")
@@ -69,22 +72,32 @@ def main():
         print(f"not a directory: {src}")
         sys.exit(1)
     out = Path(a.out) if a.out else src / "framed"
-    bg = hex_rgb(a.bg)
+    try:
+        bg = hex_rgb(a.bg)
+    except ValueError as e:
+        ap.error(f"--bg: {e}")
     imgs = [p for p in sorted(src.iterdir())
-            if p.suffix.lower() in (".png", ".jpg", ".jpeg")]
+            if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg")]
     if not imgs:
         print(f"no images in {src}")
         sys.exit(1)
+    stems = Counter(p.stem for p in imgs)
 
     n = 0
     for label, (cw, ch) in SIZES.items():
         d = out / label
         d.mkdir(parents=True, exist_ok=True)
         for p in imgs:
-            with Image.open(p) as im:
-                framed = frame_one(im.convert("RGB"), cw, ch, bg, a.fill)
-                framed.save(d / f"{p.stem}.png")
-                n += 1
+            # a.png and a.jpg would both become a.png; keep the extension then
+            name = p.stem if stems[p.stem] == 1 else f"{p.stem}_{p.suffix[1:].lower()}"
+            try:
+                with Image.open(p) as im:
+                    framed = frame_one(im.convert("RGB"), cw, ch, bg, a.fill)
+            except OSError as e:
+                print(f"  skipped {p.name}: {e}")
+                continue
+            framed.save(d / f"{name}.png")
+            n += 1
     print(f"  ✓ {n} images written to {out}/ (6.9 + 6.5)")
     for label, (cw, ch) in SIZES.items():
         print(f"    {label}\": {cw}x{ch}  →  {out}/{label}/")
